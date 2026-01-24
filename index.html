@@ -20,6 +20,7 @@
             --gradient-dark: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             --glass-bg: rgba(45, 45, 45, 0.6);
             --glass-border: rgba(255, 255, 255, 0.1);
+            --menu-bg: rgba(26, 26, 26, 0.98);
         }
 
         * {
@@ -135,7 +136,7 @@
             box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
         }
 
-        /* Header */
+        /* Улучшенный Header */
         header {
             position: fixed;
             top: 0;
@@ -169,12 +170,14 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            z-index: 1002;
         }
 
         .logo span {
             color: var(--accent);
         }
 
+        /* Улучшенное меню для десктопа */
         nav ul {
             display: flex;
             list-style: none;
@@ -182,20 +185,23 @@
 
         nav ul li {
             margin-left: 30px;
+            position: relative;
         }
 
         nav ul li a {
             text-decoration: none;
             color: var(--text);
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
             position: relative;
+            padding: 8px 0;
+            display: block;
         }
 
         nav ul li a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
             height: 2px;
@@ -211,14 +217,200 @@
             width: 100%;
         }
 
+        /* Улучшенный бургер-меню */
         .mobile-menu-btn {
             display: none;
+            position: relative;
+            width: 40px;
+            height: 40px;
             background: none;
             border: none;
-            font-size: 1.5rem;
             cursor: pointer;
-            color: var(--text);
-            z-index: 1001;
+            z-index: 1002;
+            padding: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--text);
+            border-radius: 3px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .mobile-menu-btn span:nth-child(1) {
+            top: 10px;
+            transform-origin: left center;
+        }
+
+        .mobile-menu-btn span:nth-child(2) {
+            top: 18px;
+            transform-origin: left center;
+        }
+
+        .mobile-menu-btn span:nth-child(3) {
+            top: 26px;
+            transform-origin: left center;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg);
+            top: 9px;
+            left: 5px;
+            background: var(--accent);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            width: 0%;
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg);
+            top: 27px;
+            left: 5px;
+            background: var(--accent);
+        }
+
+        /* Мобильное меню с улучшенной анимацией */
+        nav {
+            transition: all 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--menu-bg);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.6s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+                z-index: 1001;
+                border-bottom: none;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+                border-bottom: 1px solid var(--glass-border);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                padding: 40px 20px;
+                transform: translateY(-20px);
+                transition: transform 0.5s ease 0.2s;
+            }
+            
+            nav.active ul {
+                transform: translateY(0);
+            }
+            
+            nav ul li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.4s ease;
+            }
+            
+            nav.active ul li {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            
+            nav ul li:nth-child(1) { transition-delay: 0.1s; }
+            nav ul li:nth-child(2) { transition-delay: 0.2s; }
+            nav ul li:nth-child(3) { transition-delay: 0.3s; }
+            nav ul li:nth-child(4) { transition-delay: 0.4s; }
+            nav ul li:nth-child(5) { transition-delay: 0.5s; }
+            nav ul li:nth-child(6) { transition-delay: 0.6s; }
+            
+            nav ul li a {
+                font-size: 1.8rem;
+                padding: 20px 0;
+                color: var(--text);
+                font-weight: 600;
+                position: relative;
+                display: block;
+                width: 100%;
+                transition: all 0.3s ease;
+            }
+            
+            nav ul li a::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 0;
+                height: 0;
+                background: var(--gradient);
+                border-radius: 50%;
+                opacity: 0;
+                transition: all 0.4s ease;
+                z-index: -1;
+            }
+            
+            nav ul li a:hover::before {
+                width: 80px;
+                height: 80px;
+                opacity: 0.1;
+            }
+            
+            nav ul li a::after {
+                display: none;
+            }
+            
+            nav ul li a:hover {
+                color: var(--accent);
+                transform: translateX(10px);
+            }
+            
+            nav ul li a i {
+                margin-right: 10px;
+                font-size: 1.2rem;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: all 0.3s ease;
+            }
+            
+            nav.active ul li a i {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            nav ul li a:hover i {
+                transform: translateX(5px);
+            }
         }
 
         /* Hero Section */
@@ -695,12 +887,20 @@
             gap: 15px;
         }
 
-        .cta-form input {
+        .cta-form input, .cta-form textarea {
             padding: 18px 20px;
             border-radius: 12px;
             border: none;
             font-size: 1rem;
             background: rgba(255, 255, 255, 0.9);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .cta-form input:focus, .cta-form textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.3);
         }
 
         .cta-form button {
@@ -712,12 +912,13 @@
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
             white-space: nowrap;
         }
 
         .cta-form button:hover {
             background: #000;
+            transform: translateY(-3px);
         }
 
         /* Modal */
@@ -737,6 +938,16 @@
 
         .modal.active {
             display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
 
         .modal-content {
@@ -747,17 +958,38 @@
             width: 90%;
             position: relative;
             border: 1px solid var(--glass-border);
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
         }
 
         .modal-close {
             position: absolute;
             top: 20px;
             right: 20px;
-            background: none;
-            border: none;
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
             color: var(--text);
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: rotate(90deg);
         }
 
         .modal-product-info {
@@ -784,6 +1016,12 @@
             box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
             z-index: 998;
             font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
         }
 
         .cart-count {
@@ -814,6 +1052,7 @@
             z-index: 3000;
             display: none;
             animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
         }
 
         .notification.active {
@@ -822,11 +1061,11 @@
 
         @keyframes slideIn {
             from {
-                transform: translateX(100%);
+                transform: translateX(100%) translateY(-20px);
                 opacity: 0;
             }
             to {
-                transform: translateX(0);
+                transform: translateX(0) translateY(0);
                 opacity: 1;
             }
         }
@@ -870,6 +1109,7 @@
 
         .footer-links a:hover {
             color: var(--accent);
+            transform: translateX(5px);
         }
 
         .footer-links a i {
@@ -899,7 +1139,7 @@
         .social-links a:hover {
             background: var(--accent);
             color: white;
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.1);
         }
 
         .footer-bottom {
@@ -938,7 +1178,7 @@
 
         .back-to-top:hover {
             background: #c1121f;
-            transform: translateY(-5px);
+            transform: translateY(-5px) scale(1.1);
         }
 
         /* Responsive Styles */
@@ -975,49 +1215,6 @@
         }
 
         @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            nav {
-                position: fixed;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background: var(--secondary);
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-                padding: 30px;
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.4s ease;
-                z-index: 999;
-                border-top: 1px solid var(--glass-border);
-                backdrop-filter: blur(20px);
-            }
-            
-            nav.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-            
-            nav ul {
-                flex-direction: column;
-            }
-            
-            nav ul li {
-                margin: 15px 0;
-            }
-            
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            h2 {
-                font-size: 2rem;
-            }
-            
             .hero {
                 padding-top: 180px;
             }
@@ -1042,6 +1239,11 @@
             
             .stat-item:not(:last-child)::after {
                 display: none;
+            }
+            
+            /* Улучшенное мобильное меню с иконками */
+            nav ul li a::before {
+                display: block;
             }
         }
 
@@ -1069,6 +1271,11 @@
             .products-grid, .collection-grid {
                 grid-template-columns: 1fr;
             }
+            
+            nav ul li a {
+                font-size: 1.5rem;
+                padding: 15px 0;
+            }
         }
 
         /* Animation Classes */
@@ -1082,6 +1289,45 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Body no-scroll when menu is open */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* Loading animation for cart */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hover effect for cards */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -1092,17 +1338,19 @@
                 <i class="fas fa-fish"></i>
                 Gram<span>pus</span>
             </a>
-            <button class="mobile-menu-btn">
-                <i class="fas fa-bars"></i>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
-            <nav>
+            <nav id="mainNav">
                 <ul>
-                    <li><a href="#home">Главная</a></li>
-                    <li><a href="#products">Продукция</a></li>
-                    <li><a href="#about">О компании</a></li>
-                    <li><a href="#advantages">Преимущества</a></li>
-                    <li><a href="#collection">Коллекции</a></li>
-                    <li><a href="#contact">Контакты</a></li>
+                    <li><a href="#home"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#products"><i class="fas fa-tshirt"></i> Продукция</a></li>
+                    <li><a href="#about"><i class="fas fa-building"></i> О компании</a></li>
+                    <li><a href="#advantages"><i class="fas fa-star"></i> Преимущества</a></li>
+                    <li><a href="#collection"><i class="fas fa-shopping-bag"></i> Коллекции</a></li>
+                    <li><a href="#contact"><i class="fas fa-phone"></i> Контакты</a></li>
                 </ul>
             </nav>
         </div>
@@ -1158,7 +1406,7 @@
                 <p>Широкий ассортимент спортивной одежды для различных видов спорта и активного отдыха</p>
             </div>
             <div class="products-grid">
-                <div class="product-card fade-in">
+                <div class="product-card fade-in hover-lift">
                     <div class="product-icon">
                         <i class="fas fa-tshirt"></i>
                     </div>
@@ -1177,7 +1425,7 @@
                     </button>
                 </div>
                 
-                <div class="product-card fade-in">
+                <div class="product-card fade-in hover-lift">
                     <div class="product-icon">
                         <i class="fas fa-running"></i>
                     </div>
@@ -1196,7 +1444,7 @@
                     </button>
                 </div>
                 
-                <div class="product-card fade-in">
+                <div class="product-card fade-in hover-lift">
                     <div class="product-icon">
                         <i class="fas fa-vest"></i>
                     </div>
@@ -1241,7 +1489,7 @@
                     </a>
                 </div>
                 
-                <div class="about-image fade-in">
+                <div class="about-image fade-in hover-lift">
                     <i class="fas fa-award"></i>
                     <h3>Качество подтверждено</h3>
                     <p>Вся наша продукция проходит строгий контроль качества и соответствует международным стандартам.</p>
@@ -1259,7 +1507,7 @@
                 <p>Мы предлагаем лучшее соотношение цены и качества на рынке спортивной одежды</p>
             </div>
             <div class="advantages-grid">
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-medal"></i>
                     </div>
@@ -1267,7 +1515,7 @@
                     <p>Используем только проверенные материалы и современные технологии производства</p>
                 </div>
                 
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-ruble-sign"></i>
                     </div>
@@ -1275,7 +1523,7 @@
                     <p>Собственное производство позволяет предлагать competitive цены без посредников</p>
                 </div>
                 
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-truck"></i>
                     </div>
@@ -1283,7 +1531,7 @@
                     <p>Отправляем заказы в день оформления по всей России и странам СНГ</p>
                 </div>
                 
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-tshirt"></i>
                     </div>
@@ -1291,7 +1539,7 @@
                     <p>Большой выбор размеров, цветов и моделей для различных видов спорта</p>
                 </div>
                 
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-user-cog"></i>
                     </div>
@@ -1299,7 +1547,7 @@
                     <p>Возможность изготовления одежды по вашим размерам и дизайну</p>
                 </div>
                 
-                <div class="advantage-card fade-in">
+                <div class="advantage-card fade-in hover-lift">
                     <div class="advantage-icon">
                         <i class="fas fa-headset"></i>
                     </div>
@@ -1319,7 +1567,7 @@
                 <p>Самые востребованные модели из нашего ассортимента</p>
             </div>
             <div class="collection-grid">
-                <div class="collection-item fade-in">
+                <div class="collection-item fade-in hover-lift">
                     <div class="collection-img">
                         <i class="fas fa-tshirt"></i>
                     </div>
@@ -1339,7 +1587,7 @@
                     </div>
                 </div>
                 
-                <div class="collection-item fade-in">
+                <div class="collection-item fade-in hover-lift">
                     <div class="collection-img">
                         <i class="fas fa-running"></i>
                     </div>
@@ -1359,7 +1607,7 @@
                     </div>
                 </div>
                 
-                <div class="collection-item fade-in">
+                <div class="collection-item fade-in hover-lift">
                     <div class="collection-img">
                         <i class="fas fa-vest"></i>
                     </div>
@@ -1535,29 +1783,46 @@
         const modalClose = document.getElementById('modalClose');
         const modalOrderForm = document.getElementById('modalOrderForm');
         const notification = document.getElementById('notification');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
 
         // Initialize
         updateCartCount();
         updateCartSummary();
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const nav = document.querySelector('nav');
-        
+        // Улучшенное бургер-меню
         mobileMenuBtn.addEventListener('click', () => {
-            nav.classList.toggle('active');
-            mobileMenuBtn.innerHTML = nav.classList.contains('active') 
-                ? '<i class="fas fa-times"></i>' 
-                : '<i class="fas fa-bars"></i>';
+            const isActive = mainNav.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+            
+            // Блокировка скролла при открытом меню
+            if (isActive) {
+                document.body.classList.add('no-scroll');
+            } else {
+                document.body.classList.remove('no-scroll');
+            }
         });
 
-        // Close mobile menu when clicking on a link
+        // Закрытие меню при клике на ссылку
         const navLinks = document.querySelectorAll('nav a');
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                nav.classList.remove('active');
-                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                mainNav.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                document.body.classList.remove('no-scroll');
             });
+        });
+
+        // Закрытие меню при клике вне меню
+        document.addEventListener('click', (e) => {
+            const isClickInsideMenu = mainNav.contains(e.target);
+            const isClickOnButton = mobileMenuBtn.contains(e.target);
+            
+            if (!isClickInsideMenu && !isClickOnButton && mainNav.classList.contains('active')) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            }
         });
 
         // Header scroll effect
@@ -1622,6 +1887,23 @@
             button.addEventListener('click', function() {
                 const productData = JSON.parse(this.getAttribute('data-product'));
                 addToCart(productData);
+                
+                // Добавляем анимацию добавления в корзину
+                const btn = this;
+                const originalHTML = btn.innerHTML;
+                btn.classList.add('loading');
+                btn.innerHTML = '';
+                
+                setTimeout(() => {
+                    btn.classList.remove('loading');
+                    btn.innerHTML = originalHTML;
+                    
+                    // Анимация иконки корзины
+                    cartBtn.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        cartBtn.style.transform = 'scale(1)';
+                    }, 300);
+                }, 600);
             });
         });
 
@@ -1683,6 +1965,14 @@
         function updateCartCount() {
             const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
             cartCount.textContent = totalItems;
+            
+            // Анимация счетчика
+            if (totalItems > 0) {
+                cartCount.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+            }
         }
 
         function updateCartSummary() {
@@ -1704,15 +1994,16 @@
                 itemElement.style.marginBottom = '10px';
                 itemElement.style.paddingBottom = '10px';
                 itemElement.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                itemElement.style.alignItems = 'center';
                 
                 itemElement.innerHTML = `
-                    <div>
-                        <strong>${item.name}</strong><br>
-                        <small>${item.quantity} × ${item.price} ₽</small>
+                    <div style="flex: 1;">
+                        <strong style="display: block; margin-bottom: 5px;">${item.name}</strong>
+                        <small style="color: rgba(255,255,255,0.7);">${item.quantity} × ${item.price} ₽</small>
                     </div>
-                    <div style="text-align: right;">
-                        <div>${itemTotal} ₽</div>
-                        <button class="remove-item" data-name="${item.name}" style="background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.8rem; margin-top: 5px;">
+                    <div style="text-align: right; margin-left: 20px;">
+                        <div style="font-weight: 600; font-size: 1.1rem;">${itemTotal} ₽</div>
+                        <button class="remove-item" data-name="${item.name}" style="background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.8rem; margin-top: 5px; display: flex; align-items: center; gap: 5px; transition: all 0.3s ease;">
                             <i class="fas fa-trash"></i> Удалить
                         </button>
                     </div>
@@ -1728,6 +2019,14 @@
                 button.addEventListener('click', function() {
                     const productName = this.getAttribute('data-name');
                     removeFromCart(productName);
+                    
+                    // Анимация удаления
+                    this.style.color = '#fff';
+                    this.innerHTML = '<i class="fas fa-check"></i> Удалено';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-trash"></i> Удалить';
+                        this.style.color = 'var(--accent)';
+                    }, 1000);
                 });
             });
         }
@@ -1781,6 +2080,17 @@
                     updateCartCount();
                     updateCartSummary();
                     orderForm.reset();
+                    
+                    // Анимация успешного заказа
+                    const submitBtn = orderForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Заказ отправлен!';
+                    submitBtn.style.background = '#4CAF50';
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.background = '';
+                    }, 3000);
                 } else {
                     showNotification(result.message || 'Произошла ошибка при оформлении заказа.', 'error');
                 }
@@ -1941,7 +2251,6 @@
                 const result = await response.json();
                 
                 if (result.success) {
-                    // You can update the product grid with dynamic data here
                     console.log('Products loaded:', result.data);
                 }
             } catch (error) {
@@ -1951,6 +2260,28 @@
 
         // Load products on page load
         window.addEventListener('DOMContentLoaded', loadProducts);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Escape закрывает меню и модальные окна
+            if (e.key === 'Escape') {
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                    document.body.classList.remove('no-scroll');
+                }
+                
+                if (orderModal.classList.contains('active')) {
+                    orderModal.classList.remove('active');
+                }
+            }
+            
+            // Ctrl+K открывает поиск (заглушка для будущего функционала)
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                showNotification('Функция поиска скоро будет доступна!', 'info');
+            }
+        });
     </script>
 </body>
 </html>
